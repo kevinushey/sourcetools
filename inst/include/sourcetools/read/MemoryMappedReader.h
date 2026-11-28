@@ -115,6 +115,7 @@ public:
       
       // update iterator, handling '\r\n' specially
       if (it[0] == '\r' &&
+          it + 1 != end &&
           it[1] == '\n')
       {
         it += 1;
