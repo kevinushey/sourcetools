@@ -24,7 +24,10 @@ public:
 #endif
 
 #if defined(POSIX_MADV_SEQUENTIAL) && defined(POSIX_MADV_WILLNEED)
-    ::posix_madvise((void*) map_, size, POSIX_MADV_SEQUENTIAL | POSIX_MADV_WILLNEED);
+    // advice values are an enumeration, not bit flags, so each one
+    // needs its own call
+    ::posix_madvise((void*) map_, size, POSIX_MADV_SEQUENTIAL);
+    ::posix_madvise((void*) map_, size, POSIX_MADV_WILLNEED);
 #endif
   }
 
