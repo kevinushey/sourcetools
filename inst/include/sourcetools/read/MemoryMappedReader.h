@@ -90,13 +90,22 @@ public:
     if (!map.open())
       return false;
 
+    read_lines(map, size, f);
+    return true;
+  }
+
+  // Calls 'f(begin, end)' for each line in the 'size' bytes at 'map'.
+  // 'size' must be non-zero.
+  template <typename F>
+  static void read_lines(const char* map, index_type size, F& f)
+  {
     // special case: just a '\n'
     bool endsWithNewline =
       map[size - 1] == '\n' ||
       map[size - 1] == '\r';
-    
+
     if (size == 1 && endsWithNewline)
-      return true;
+      return;
 
     // Search for newlines
     const char* lower = map;
@@ -127,11 +136,10 @@ public:
 
     // If this file ended with a newline, we're done
     if (endsWithNewline)
-      return true;
+      return;
 
     // Otherwise, consume one more string, then we're done
     f(lower, end);
-    return true;
   }
 
   static bool read_lines(const char* path, std::vector<std::string>* pContent)

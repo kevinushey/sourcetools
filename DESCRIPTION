@@ -8,7 +8,7 @@ Description: Tools for Reading, Tokenizing and Parsing R Code.
 License: MIT + file LICENSE
 LazyData: TRUE
 Depends:
-    R (>= 3.0.2)
+    R (>= 3.1.0)
 Suggests:
     testthat
 LinkingTo:

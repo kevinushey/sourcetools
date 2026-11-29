@@ -1,6 +1,12 @@
 
 ## sourcetools 0.2.0 (UNRELEASED)
 
+- `read()`, `read_bytes()`, `read_lines()` and `read_lines_bytes()` now
+  build their results directly from the memory-mapped file, rather than
+  from an intermediate copy of its contents.
+
+- `sourcetools` now requires R 3.1.0 or newer.
+
 - Remove calls to `std::sprintf()`.
 
 - Support `=>` pipe-bind operator, to be introduced in R 4.1.0.
