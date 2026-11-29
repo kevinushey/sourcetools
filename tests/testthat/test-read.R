@@ -72,3 +72,16 @@ test_that("read_lines can handle mixed line endings", {
   expect_identical(r, s)
 
 })
+
+test_that("read_lines handles page-aligned files ending with '\\r'", {
+
+  file <- tempfile()
+  on.exit(unlink(file), add = TRUE)
+
+  line <- paste(rep("a", 4095L), collapse = "")
+  writeBin(charToRaw(paste0(line, "\r")), file)
+
+  s <- read_lines(file)
+  expect_identical(s, line)
+
+})

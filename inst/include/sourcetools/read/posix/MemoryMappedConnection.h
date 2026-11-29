@@ -24,7 +24,8 @@ public:
 #endif
 
 #if defined(POSIX_MADV_SEQUENTIAL) && defined(POSIX_MADV_WILLNEED)
-    ::posix_madvise((void*) map_, size, POSIX_MADV_SEQUENTIAL | POSIX_MADV_WILLNEED);
+    if (map_ != MAP_FAILED)
+      ::posix_madvise((void*) map_, size, POSIX_MADV_SEQUENTIAL | POSIX_MADV_WILLNEED);
 #endif
   }
 
